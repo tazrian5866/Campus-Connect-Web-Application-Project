@@ -1,26 +1,28 @@
+/* Tailwind v4 entry */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Theme tokens (your palette) */
+@theme {
+  --color-brand-primary: #1e3a8a;   /* Deep Blue */
+  --color-brand-secondary: #fbbf24; /* Golden Yellow */
+  --color-brand-accent: #065f46;    /* Forest Green */
+  --color-brand-bg: #fefce8;        /* Cream */
+  --color-brand-text: #1f2937;      /* Dark Gray */
+
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --shadow-soft: 0 6px 20px rgba(0,0,0,0.05);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Base */
+:root { color-scheme: light; }
+body { @apply bg-white text-brand-text antialiased; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* Small utilities */
+.container-max { @apply mx-auto max-w-6xl px-4; }
+.card { @apply rounded-2xl shadow-[var(--shadow-soft)] bg-white border border-gray-100; }
+.btn { @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-medium transition; }
+.btn-primary { @apply bg-brand-primary text-white hover:bg-[#132a61]; }
+.btn-secondary { @apply bg-brand-secondary text-brand-text hover:brightness-95; }
+.btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+.link { @apply text-brand-primary hover:underline; }
